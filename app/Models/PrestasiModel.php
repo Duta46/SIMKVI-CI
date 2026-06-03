@@ -42,6 +42,21 @@ class PrestasiModel extends Model
     }
 
     /**
+     * Get students associated with multiple achievements (Cegah N+1)
+     */
+    public function getMahasiswaBatch(array $prestasiIds)
+    {
+        if (empty($prestasiIds)) return [];
+
+        return $this->db->table('prestasi_mahasiswa')
+            ->select('prestasi_mahasiswa.prestasi_id, mahasiswa.*')
+            ->join('mahasiswa', 'mahasiswa.id = prestasi_mahasiswa.mahasiswa_id')
+            ->whereIn('prestasi_id', $prestasiIds)
+            ->get()
+            ->getResult();
+    }
+
+    /**
      * Sync students for an achievement
      */
     public function syncMahasiswa($prestasiId, array $mahasiswaIds)

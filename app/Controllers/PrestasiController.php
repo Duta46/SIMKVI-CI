@@ -30,8 +30,18 @@ class PrestasiController extends BaseController
             ->join('dosen', 'dosen.id = prestasi.dosen_id', 'left')
             ->findAll();
 
-        foreach ($prestasi as $p) {
-            $p->mahasiswa = $this->prestasiModel->getMahasiswa($p->id);
+        if (!empty($prestasi)) {
+            $prestasiIds = array_column($prestasi, 'id');
+            $allMahasiswa = $this->prestasiModel->getMahasiswaBatch($prestasiIds);
+            
+            $mahasiswaByPrestasi = [];
+            foreach ($allMahasiswa as $m) {
+                $mahasiswaByPrestasi[$m->prestasi_id][] = $m;
+            }
+
+            foreach ($prestasi as $p) {
+                $p->mahasiswa = $mahasiswaByPrestasi[$p->id] ?? [];
+            }
         }
 
         $data = [
