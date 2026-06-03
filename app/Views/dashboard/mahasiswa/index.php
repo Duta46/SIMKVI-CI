@@ -15,7 +15,7 @@
             <h6 class="m-0 font-weight-bold text-primary">Daftar Mahasiswa</h6>
             <small class="text-muted">Manajemen data mahasiswa semua program studi.</small>
         </div>
-        <?php if (auth()->user()->inGroup('superadmin', 'kaprodi')): ?>
+        <?php if (auth()->user()->can('data.manage')): ?>
         <a href="<?= base_url('mahasiswa/create') ?>" class="btn btn-primary d-flex align-items-center shadow-sm">
             <i class="bi bi-person-plus-fill me-2"></i> Tambah Mahasiswa
         </a>
@@ -29,7 +29,7 @@
                         <th class="py-3">Nama Mahasiswa</th>
                         <th class="py-3">Prodi</th>
                         <th class="py-3">Kontak</th>
-                        <?php if (auth()->user()->inGroup('superadmin', 'kaprodi')): ?>
+                        <?php if (auth()->user()->can('data.manage')): ?>
                         <th class="py-3 text-end pe-4">Aksi</th>
                         <?php endif; ?>
                     </tr>
@@ -51,7 +51,7 @@
                             <div class="small fw-medium text-dark"><?= $m->email ?? '-' ?></div>
                             <div class="small text-muted"><?= $m->telepon ?? '-' ?></div>
                         </td>
-                        <?php if (auth()->user()->inGroup('superadmin', 'kaprodi')): ?>
+                        <?php if (auth()->user()->can('data.manage')): ?>
                         <td class="py-3 text-end pe-4">
                             <div class="dropdown">
                                 <button class="btn btn-light btn-sm rounded-3 border" data-bs-toggle="dropdown">

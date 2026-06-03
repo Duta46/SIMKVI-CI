@@ -15,7 +15,7 @@
             <h6 class="m-0 font-weight-bold text-primary">Daftar Program Studi</h6>
             <small class="text-muted">Daftar prodi dan kaprodi yang bertanggung jawab.</small>
         </div>
-        <?php if (auth()->user()->inGroup('superadmin')): ?>
+        <?php if (auth()->user()->can('data.manage')): ?>
         <a href="<?= base_url('prodi/create') ?>" class="btn btn-primary d-flex align-items-center shadow-sm">
             <i class="bi bi-plus-lg me-2"></i> Tambah Prodi
         </a>
@@ -27,7 +27,7 @@
                     <tr>
                         <th class="ps-4 py-3" width="100">No.</th>
                         <th class="py-3">Nama Program Studi</th>
-                        <?php if (auth()->user()->inGroup('superadmin')): ?>
+                        <?php if (auth()->user()->can('data.manage')): ?>
                         <th class="py-3 text-end pe-4">Aksi</th>
                         <?php endif; ?>
                     </tr>
@@ -37,7 +37,7 @@
                     <tr>
                         <td class="ps-4 py-3 fw-bold text-muted"><?= $no++ ?></td>
                         <td class="py-3 fw-medium text-dark"><?= $p->nama_prodi ?></td>
-                        <?php if (auth()->user()->inGroup('superadmin')): ?>
+                        <?php if (auth()->user()->can('data.manage')): ?>
                         <td class="py-3 text-end pe-4">
                             <div class="dropdown">
                                 <button class="btn btn-light btn-sm rounded-3 border" data-bs-toggle="dropdown">

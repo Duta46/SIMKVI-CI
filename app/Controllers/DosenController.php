@@ -26,6 +26,9 @@ class DosenController extends BaseController
 
     public function create()
     {
+        if (! auth()->user()->can('data.manage')) {
+            return redirect()->to('/dosen')->with('error', 'Anda tidak memiliki izin.');
+        }
         $prodiModel = new \App\Models\ProdiModel();
         $data = [
             'prodi' => $prodiModel->findAll(),
@@ -35,6 +38,9 @@ class DosenController extends BaseController
 
     public function store()
     {
+        if (! auth()->user()->can('data.manage')) {
+            return redirect()->to('/dosen')->with('error', 'Anda tidak memiliki izin.');
+        }
         $rules = [
             'nidn'     => 'required|is_unique[dosen.nidn]|max_length[20]',
             'nama'     => 'required|max_length[255]',
@@ -54,6 +60,9 @@ class DosenController extends BaseController
 
     public function edit($id)
     {
+        if (! auth()->user()->can('data.manage')) {
+            return redirect()->to('/dosen')->with('error', 'Anda tidak memiliki izin.');
+        }
         $dosen = $this->dosenModel->find($id);
 
         if (! $dosen) {
@@ -71,6 +80,9 @@ class DosenController extends BaseController
 
     public function update($id)
     {
+        if (! auth()->user()->can('data.manage')) {
+            return redirect()->to('/dosen')->with('error', 'Anda tidak memiliki izin.');
+        }
         $rules = [
             'nidn'     => "required|is_unique[dosen.nidn,id,{$id}]|max_length[20]",
             'nama'     => 'required|max_length[255]',
@@ -90,6 +102,9 @@ class DosenController extends BaseController
 
     public function delete($id)
     {
+        if (! auth()->user()->can('data.manage')) {
+            return redirect()->to('/dosen')->with('error', 'Anda tidak memiliki izin.');
+        }
         if ($this->dosenModel->delete($id)) {
             return redirect()->to('/dosen')->with('message', 'Data dosen berhasil dihapus.');
         }

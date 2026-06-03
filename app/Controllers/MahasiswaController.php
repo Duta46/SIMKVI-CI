@@ -29,6 +29,9 @@ class MahasiswaController extends BaseController
 
     public function create()
     {
+        if (! auth()->user()->can('data.manage')) {
+            return redirect()->to('/mahasiswa')->with('error', 'Anda tidak memiliki izin.');
+        }
         $data = [
             'prodi' => $this->prodiModel->findAll(),
         ];
@@ -37,6 +40,9 @@ class MahasiswaController extends BaseController
 
     public function store()
     {
+        if (! auth()->user()->can('data.manage')) {
+            return redirect()->to('/mahasiswa')->with('error', 'Anda tidak memiliki izin.');
+        }
         $rules = [
             'npm'      => 'required|is_unique[mahasiswa.npm]|max_length[20]',
             'nama'     => 'required|max_length[255]',
@@ -56,6 +62,9 @@ class MahasiswaController extends BaseController
 
     public function edit($id)
     {
+        if (! auth()->user()->can('data.manage')) {
+            return redirect()->to('/mahasiswa')->with('error', 'Anda tidak memiliki izin.');
+        }
         $mahasiswa = $this->mahasiswaModel->find($id);
 
         if (! $mahasiswa) {
@@ -72,6 +81,9 @@ class MahasiswaController extends BaseController
 
     public function update($id)
     {
+        if (! auth()->user()->can('data.manage')) {
+            return redirect()->to('/mahasiswa')->with('error', 'Anda tidak memiliki izin.');
+        }
         $rules = [
             'npm'      => "required|is_unique[mahasiswa.npm,id,{$id}]|max_length[20]",
             'nama'     => 'required|max_length[255]',
@@ -91,6 +103,9 @@ class MahasiswaController extends BaseController
 
     public function delete($id)
     {
+        if (! auth()->user()->can('data.manage')) {
+            return redirect()->to('/mahasiswa')->with('error', 'Anda tidak memiliki izin.');
+        }
         if ($this->mahasiswaModel->delete($id)) {
             return redirect()->to('/mahasiswa')->with('message', 'Data mahasiswa berhasil dihapus.');
         }

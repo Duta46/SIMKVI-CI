@@ -16,6 +16,9 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css">
     <!-- DataTables Bootstrap 5 -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
+    <!-- Select2 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" />
     
     <style>
         :root {
@@ -46,9 +49,34 @@
             left: 0;
             top: 0;
             background-color: var(--bg-sidebar);
-            border-right: 1px solid var(--border-color);
+            border-right: none;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.03);
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             z-index: 1050;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-content {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding-bottom: 2rem;
+        }
+
+        /* Custom Scrollbar for Sidebar */
+        .sidebar-content::-webkit-scrollbar {
+            width: 4px;
+        }
+        .sidebar-content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .sidebar-content::-webkit-scrollbar-thumb {
+            background: #e5e7eb;
+            border-radius: 10px;
+        }
+        .sidebar-content::-webkit-scrollbar-thumb:hover {
+            background: #d1d5db;
         }
 
         .sidebar-header {
@@ -56,24 +84,38 @@
             display: flex;
             align-items: center;
             padding: 0 1.5rem;
-            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-category {
+            padding: 1.25rem 1.75rem 0.5rem;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-uppercase;
+            letter-spacing: 0.08rem;
+            color: #adb5bd;
         }
 
         .nav-link {
             display: flex;
             align-items: center;
-            padding: 0.75rem 1.5rem;
-            color: var(--text-muted);
+            padding: 0.7rem 1.25rem;
+            color: #4b5563;
             font-weight: 500;
-            font-size: 0.925rem;
-            transition: all 0.2s;
-            border-radius: 0.5rem;
-            margin: 0.25rem 0.75rem;
+            font-size: 0.875rem;
+            transition: all 0.2s ease;
+            border-radius: 0.75rem;
+            margin: 0.125rem 1rem;
+            position: relative;
         }
 
         .nav-link i {
-            font-size: 1.25rem;
-            margin-right: 0.75rem;
+            font-size: 1.1rem;
+            margin-right: 0.85rem;
+            width: 20px;
+            text-align: center;
+            color: #9ca3af;
+            transition: all 0.2s;
         }
 
         .nav-link:hover {
@@ -81,10 +123,30 @@
             background-color: #f5f3ff;
         }
 
+        .nav-link:hover i {
+            color: var(--primary-color);
+            transform: translateX(2px);
+        }
+
         .nav-link.active {
-            color: white;
+            color: var(--primary-color);
+            background-color: #f5f3ff;
+            font-weight: 600;
+        }
+
+        .nav-link.active i {
+            color: var(--primary-color);
+        }
+
+        .nav-link.active::before {
+            content: '';
+            position: absolute;
+            left: -1rem;
+            top: 0.5rem;
+            bottom: 0.5rem;
+            width: 4px;
             background-color: var(--primary-color);
-            box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.2);
+            border-radius: 0 4px 4px 0;
         }
 
         /* Main Content Style */
@@ -94,6 +156,7 @@
             display: flex;
             flex-direction: column;
             transition: all 0.3s;
+            background-color: #fdfdfd;
         }
 
         /* Topbar Style */
@@ -197,6 +260,72 @@
             color: var(--text-muted);
         }
 
+        /* Select2 Premium Styling */
+        .select2-container--bootstrap-5 .select2-selection {
+            border: 1px solid var(--border-color) !important;
+            border-radius: 0.5rem !important;
+            min-height: 42px !important;
+            display: flex !important;
+            align-items: center !important;
+            box-shadow: none !important;
+        }
+
+        .select2-container--bootstrap-5.select2-container--focus .select2-selection {
+            border-color: var(--primary-color) !important;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1) !important;
+        }
+
+        .select2-container--bootstrap-5 .select2-selection--multiple .select2-selection__rendered {
+            padding: 0 0.5rem !important;
+            display: flex !important;
+            flex-wrap: wrap !important;
+            gap: 4px !important;
+            align-items: center !important;
+        }
+
+        .select2-container--bootstrap-5 .select2-selection--multiple .select2-selection__choice {
+            background-color: var(--primary-color) !important;
+            color: white !important;
+            border: none !important;
+            border-radius: 0.375rem !important;
+            padding: 2px 10px !important;
+            margin: 0 !important;
+            font-size: 0.8rem !important;
+            font-weight: 500 !important;
+            display: flex !important;
+            align-items: center !important;
+        }
+
+        .select2-container--bootstrap-5 .select2-selection--multiple .select2-selection__choice__remove {
+            color: white !important;
+            border: none !important;
+            margin-right: 5px !important;
+            padding: 0 !important;
+            opacity: 0.7 !important;
+        }
+
+        .select2-container--bootstrap-5 .select2-selection--multiple .select2-selection__choice__remove:hover {
+            opacity: 1 !important;
+            background: transparent !important;
+        }
+
+        .select2-dropdown {
+            border: 1px solid var(--border-color) !important;
+            border-radius: 0.75rem !important;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1) !important;
+            overflow: hidden !important;
+            margin-top: 5px !important;
+        }
+
+        .select2-results__option {
+            padding: 0.6rem 1rem !important;
+            font-size: 0.9rem !important;
+        }
+
+        .select2-results__option--highlighted[aria-selected] {
+            background-color: var(--primary-color) !important;
+        }
+
         /* Button Style */
             background-color: transparent;
             border-bottom: 1px solid var(--border-color);
@@ -255,37 +384,66 @@
             </div>
         </div>
         
-        <div class="nav flex-column mt-3">
-            <div class="px-4 py-2 small text-uppercase fw-bold text-muted" style="font-size: 0.65rem; letter-spacing: 0.05rem;">Utama</div>
-            <a href="<?= base_url('dashboard') ?>" class="nav-link <?= url_is('dashboard') ? 'active' : '' ?>">
-                <i class="bi bi-grid-1x2-fill"></i> Dashboard
-            </a>
-            
-            <?php if (auth()->user()->inGroup('superadmin', 'kaprodi')): ?>
-            <div class="px-4 py-2 mt-2 small text-uppercase fw-bold text-muted" style="font-size: 0.65rem; letter-spacing: 0.05rem;">Manajemen</div>
-            <a href="<?= base_url('users') ?>" class="nav-link <?= url_is('users*') ? 'active' : '' ?>">
-                <i class="bi bi-people-fill"></i> Pengguna
-            </a>
-            <?php endif; ?>
-
-            <div class="px-4 py-2 mt-2 small text-uppercase fw-bold text-muted" style="font-size: 0.65rem; letter-spacing: 0.05rem;">Data</div>
-            <a href="<?= base_url('prodi') ?>" class="nav-link <?= url_is('prodi*') ? 'active' : '' ?>">
-                <i class="bi bi-building"></i> Data Prodi
-            </a>
-            <a href="<?= base_url('dosen') ?>" class="nav-link <?= url_is('dosen*') ? 'active' : '' ?>">
-                <i class="bi bi-person-workspace"></i> Data Dosen
-            </a>
-            <a href="<?= base_url('mahasiswa') ?>" class="nav-link <?= url_is('mahasiswa*') ? 'active' : '' ?>">
-                <i class="bi bi-people"></i> Data Mahasiswa
-            </a>
-            <a href="#" class="nav-link">
-                <i class="bi bi-file-earmark-bar-graph-fill"></i> Laporan
-            </a>
-            
-            <div class="mt-auto p-3">
-                <a href="<?= url_to('logout') ?>" class="nav-link text-danger border border-danger border-opacity-10 bg-danger bg-opacity-10">
-                    <i class="bi bi-box-arrow-left"></i> Keluar
+        <div class="sidebar-content">
+            <div class="nav flex-column mt-2">
+                <div class="nav-category">Utama</div>
+                <a href="<?= base_url('dashboard') ?>" class="nav-link <?= url_is('dashboard') ? 'active' : '' ?>">
+                    <i class="bi bi-grid-1x2-fill"></i> Dashboard
                 </a>
+                
+                <?php if (auth()->user()->can('admin.access')): ?>
+                <div class="nav-category">Administrasi</div>
+                <a href="<?= base_url('users') ?>" class="nav-link <?= url_is('users*') ? 'active' : '' ?>">
+                    <i class="bi bi-people-fill"></i> Manajemen Pengguna
+                </a>
+                <?php endif; ?>
+
+                <?php if (auth()->user()->can('data.view')): ?>
+                <div class="nav-category">Kepegawaian & Akademik</div>
+                <a href="<?= base_url('prodi') ?>" class="nav-link <?= url_is('prodi*') ? 'active' : '' ?>">
+                    <i class="bi bi-building"></i> Data Prodi
+                </a>
+                <a href="<?= base_url('dosen') ?>" class="nav-link <?= url_is('dosen*') ? 'active' : '' ?>">
+                    <i class="bi bi-person-workspace"></i> Data Dosen
+                </a>
+                <a href="<?= base_url('sertifikat-iduka') ?>" class="nav-link <?= url_is('sertifikat-iduka*') ? 'active' : '' ?>">
+                    <i class="bi bi-patch-check-fill"></i> Sertifikat IDUKA
+                </a>
+                <a href="<?= base_url('tridarma') ?>" class="nav-link <?= url_is('tridarma*') ? 'active' : '' ?>">
+                    <i class="bi bi-book-half"></i> Tridarma
+                </a>
+                <a href="<?= base_url('tendik') ?>" class="nav-link <?= url_is('tendik*') ? 'active' : '' ?>">
+                    <i class="bi bi-person-badge-fill"></i> Data Tendik
+                </a>
+                <a href="<?= base_url('pkm') ?>" class="nav-link <?= url_is('pkm*') ? 'active' : '' ?>">
+                    <i class="bi bi-journal-bookmark-fill"></i> Data PKM
+                </a>
+
+                <div class="nav-category">Kesiswaan</div>
+                <a href="<?= base_url('mahasiswa') ?>" class="nav-link <?= url_is('mahasiswa*') ? 'active' : '' ?>">
+                    <i class="bi bi-people"></i> Data Mahasiswa
+                </a>
+                <a href="<?= base_url('alumni') ?>" class="nav-link <?= url_is('alumni*') ? 'active' : '' ?>">
+                    <i class="bi bi-mortarboard-fill"></i> Data Alumni
+                </a>
+                <a href="<?= base_url('prestasi') ?>" class="nav-link <?= url_is('prestasi*') ? 'active' : '' ?>">
+                    <i class="bi bi-trophy-fill"></i> Data Prestasi
+                </a>
+                <a href="<?= base_url('mbkm') ?>" class="nav-link <?= url_is('mbkm*') ? 'active' : '' ?>">
+                    <i class="bi bi-journal-check"></i> Data MBKM
+                </a>
+                <?php endif; ?>
+
+                <div class="nav-category">Sistem</div>
+                <a href="#" class="nav-link">
+                    <i class="bi bi-file-earmark-bar-graph-fill"></i> Laporan
+                </a>
+                
+                <div class="mt-auto p-3">
+                    <a href="<?= url_to('logout') ?>" class="nav-link text-danger border border-danger border-opacity-10 bg-danger bg-opacity-10">
+                        <i class="bi bi-box-arrow-left"></i> Keluar
+                    </a>
+                </div>
             </div>
         </div>
     </nav>
@@ -350,6 +508,8 @@
     <!-- DataTables JS -->
     <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+    <!-- Select2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <!-- SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     

@@ -29,11 +29,17 @@ class ProdiController extends BaseController
 
     public function create()
     {
+        if (! auth()->user()->can('data.manage')) {
+            return redirect()->to('/prodi')->with('error', 'Anda tidak memiliki izin.');
+        }
         return view('dashboard/prodi/create');
     }
 
     public function store()
     {
+        if (! auth()->user()->can('data.manage')) {
+            return redirect()->to('/prodi')->with('error', 'Anda tidak memiliki izin.');
+        }
         $rules = [
             'nama_prodi' => 'required|max_length[255]',
         ];
@@ -49,6 +55,9 @@ class ProdiController extends BaseController
 
     public function edit($id)
     {
+        if (! auth()->user()->can('data.manage')) {
+            return redirect()->to('/prodi')->with('error', 'Anda tidak memiliki izin.');
+        }
         $prodi = $this->prodiModel->find($id);
 
         if (! $prodi) {
@@ -64,6 +73,9 @@ class ProdiController extends BaseController
 
     public function update($id)
     {
+        if (! auth()->user()->can('data.manage')) {
+            return redirect()->to('/prodi')->with('error', 'Anda tidak memiliki izin.');
+        }
         $rules = [
             'nama_prodi' => 'required|max_length[255]',
         ];
@@ -79,6 +91,9 @@ class ProdiController extends BaseController
 
     public function delete($id)
     {
+        if (! auth()->user()->can('data.manage')) {
+            return redirect()->to('/prodi')->with('error', 'Anda tidak memiliki izin.');
+        }
         if ($this->prodiModel->delete($id)) {
             return redirect()->to('/prodi')->with('message', 'Program Studi berhasil dihapus.');
         }

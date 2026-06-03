@@ -10,12 +10,11 @@
 
 <?= $this->section('content') ?>
 <div class="card border-0 shadow-sm">
-    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
         <div>
             <h6 class="m-0 font-weight-bold text-primary">Daftar Dosen</h6>
             <small class="text-muted">Manajemen data dosen perguruan tinggi.</small>
         </div>
-        <?php if (auth()->user()->inGroup('superadmin', 'kaprodi')): ?>
+        <?php if (auth()->user()->can('data.manage')): ?>
         <a href="<?= base_url('dosen/create') ?>" class="btn btn-primary d-flex align-items-center shadow-sm">
             <i class="bi bi-plus-lg me-2"></i> Tambah Dosen
         </a>
@@ -29,7 +28,7 @@
                         <th class="py-3">Nama Lengkap</th>
                         <th class="py-3">Email & Telepon</th>
                         <th class="py-3">Prodi</th>
-                        <?php if (auth()->user()->inGroup('superadmin', 'kaprodi')): ?>
+                        <?php if (auth()->user()->can('data.manage')): ?>
                         <th class="py-3 text-end pe-4">Aksi</th>
                         <?php endif; ?>
                     </tr>
@@ -50,7 +49,7 @@
                                 <?= $d->nama_prodi ?? '-' ?>
                             </span>
                         </td>
-                        <?php if (auth()->user()->inGroup('superadmin', 'kaprodi')): ?>
+                        <?php if (auth()->user()->can('data.manage')): ?>
                         <td class="py-3 text-end pe-4">
                             <div class="dropdown">
                                 <button class="btn btn-light btn-sm rounded-3 border" data-bs-toggle="dropdown">

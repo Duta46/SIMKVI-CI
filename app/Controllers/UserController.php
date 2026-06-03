@@ -28,11 +28,17 @@ class UserController extends BaseController
 
     public function create()
     {
+        if (! auth()->user()->can('users.create')) {
+            return redirect()->to('/dashboard')->with('error', 'Anda tidak memiliki izin untuk membuat pengguna.');
+        }
         return view('dashboard/users/create');
     }
 
     public function store()
     {
+        if (! auth()->user()->can('users.create')) {
+            return redirect()->to('/dashboard')->with('error', 'Anda tidak memiliki izin untuk membuat pengguna.');
+        }
         $rules = [
             'username' => 'required|is_unique[users.username]|max_length[30]|min_length[3]',
             'email'    => 'required|valid_email|is_unique[auth_identities.secret]',
@@ -67,6 +73,9 @@ class UserController extends BaseController
 
     public function edit($id)
     {
+        if (! auth()->user()->can('users.edit')) {
+            return redirect()->to('/users')->with('error', 'Anda tidak memiliki izin untuk mengubah pengguna.');
+        }
         $user = $this->userModel->find($id);
 
         if (! $user) {
@@ -82,6 +91,9 @@ class UserController extends BaseController
 
     public function update($id)
     {
+        if (! auth()->user()->can('users.edit')) {
+            return redirect()->to('/users')->with('error', 'Anda tidak memiliki izin untuk mengubah pengguna.');
+        }
         $user = $this->userModel->find($id);
 
         if (! $user) {
@@ -126,6 +138,9 @@ class UserController extends BaseController
 
     public function delete($id)
     {
+        if (! auth()->user()->can('users.delete')) {
+            return redirect()->to('/users')->with('error', 'Anda tidak memiliki izin untuk menghapus pengguna.');
+        }
         if ($id == auth()->id()) {
             return redirect()->to('/users')->with('error', 'Anda tidak dapat menghapus akun Anda sendiri.');
         }
